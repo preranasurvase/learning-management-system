@@ -102,44 +102,6 @@ STUDENT {
 - Enrollment acts as the junction entity between Student and Course.
 - Duplicate enrollment of the same student in the same course is prevented.
 
-## Project Structure
-
-LMS/
-
-│
-├── lms/
-
-│   ├── src/main/java/
-
-│   │   └── com/lms/
-│   │       ├── controller/
-│   │       ├── service/
-│   │       ├── repository/
-│   │       ├── entity/
-│   │       ├── dto/
-│   │       └── exception/
-│   │
-
-│   ├── src/main/resources/
-│   ├── application-example.properties
-│   └── pom.xml
-│
-
-├── lms-frontend/
-
-│   ├── src/
-
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── assets/
-
-│   ├── package.json
-│   └── vite.config.js
-│
-
-└── README.md
-
 ## Setup Instructions
 
 ### Prerequisites
