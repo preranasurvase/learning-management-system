@@ -1,0 +1,28 @@
+
+# Eclipse
+.metadata/
+.project
+.classpath
+.settings/
+
+# Maven
+**/target/
+*.class
+
+# Private database configuration
+lms/src/main/resources/application.properties
+
+# React
+lms-frontend/node_modules/
+lms-frontend/dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
