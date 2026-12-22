@@ -1,5 +1,6 @@
-
 package com.lms.Controllers;
+
+import java.math.BigDecimal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -26,14 +27,24 @@ public class CourseController {
         return courseService.createCourse(course);
     }
 
-    // Get all courses with pagination and optional search
+    // Get all courses with pagination, search and filters
     @GetMapping
     public Page<Course> getAllCourses(
             @RequestParam(required = false) String title,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) Integer maxDuration,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
         Pageable pageable = PageRequest.of(page, size);
+
+        if (maxPrice != null) {
+            return courseService.filterCoursesByPrice(maxPrice, pageable);
+        }
+
+        if (maxDuration != null) {
+            return courseService.filterCoursesByDuration(maxDuration, pageable);
+        }
 
         if (title != null && !title.isBlank()) {
             return courseService.searchCourses(title, pageable);

@@ -1,6 +1,6 @@
-
-
 package com.lms.Service;
+
+import java.math.BigDecimal;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -27,6 +27,14 @@ public class CourseService {
 
     public Page<Course> searchCourses(String title, Pageable pageable) {
         return courseRepository.findByTitleContainingIgnoreCase(title, pageable);
+    }
+
+    public Page<Course> filterCoursesByPrice(BigDecimal price, Pageable pageable) {
+        return courseRepository.findByPriceLessThanEqual(price, pageable);
+    }
+
+    public Page<Course> filterCoursesByDuration(Integer durationHours, Pageable pageable) {
+        return courseRepository.findByDurationHoursLessThanEqual(durationHours, pageable);
     }
 
     public Course getCourseById(Long id) {

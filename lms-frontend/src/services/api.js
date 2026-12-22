@@ -8,25 +8,29 @@ const api = axios.create({
     }
 });
 
-export const getCourses = (page = 0, size = 10, title = "") => {
-    return api.get("/courses", {
-        params: { page, size, title: title || undefined }
-    });
-};
+export const getCourses = (
+    page = 0,
+    size = 10,
+    title = "",
+    maxPrice = "",
+    maxDuration = ""
+) => api.get("/courses", {
+    params: {
+        page,
+        size,
+        title: title || undefined,
+        maxPrice: maxPrice || undefined,
+        maxDuration: maxDuration || undefined
+    }
+});
 
-export const getCourseById = (id) => {
-    return api.get(`/courses/${id}`);
-};
+export const getCourseById = (id) =>
+    api.get(`/courses/${id}`);
 
-export const enrollStudent = (studentId, courseId) => {
-    return api.post("/enrollments", {
-        studentId,
-        courseId
-    });
-};
+export const enrollStudent = (studentId, courseId) =>
+    api.post("/enrollments", { studentId, courseId });
 
-export const getMyEnrollments = (studentId) => {
-    return api.get(`/students/${studentId}/enrollments`);
-};
+export const getMyEnrollments = (studentId) =>
+    api.get(`/students/${studentId}/enrollments`);
 
 export default api;

@@ -6,6 +6,8 @@ import { getCourses } from "../services/api";
 function Home() {
     const [courses, setCourses] = useState([]);
     const [search, setSearch] = useState("");
+    const [maxPrice, setMaxPrice] = useState("");
+    const [maxDuration, setMaxDuration] = useState("");
     const [page, setPage] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
     const [totalElements, setTotalElements] = useState(0);
@@ -16,12 +18,22 @@ function Home() {
         loadCourses();
     }, [page]);
 
-    const loadCourses = async (title = search) => {
+    const loadCourses = async (
+        title = search,
+        price = maxPrice,
+        duration = maxDuration
+    ) => {
         try {
             setLoading(true);
             setError("");
 
-            const response = await getCourses(page, 6, title);
+            const response = await getCourses(
+                page,
+                6,
+                title,
+                price,
+                duration
+            );
 
             setCourses(response.data.content || []);
             setTotalPages(response.data.totalPages || 0);
@@ -36,10 +48,15 @@ function Home() {
     const handleSearch = (event) => {
         event.preventDefault();
         setPage(0);
+        loadCourses(search, maxPrice, maxDuration);
+    };
 
-        if (page === 0) {
-            loadCourses(search);
-        }
+    const handleReset = () => {
+        setSearch("");
+        setMaxPrice("");
+        setMaxDuration("");
+        setPage(0);
+        loadCourses("", "", "");
     };
 
     return (
@@ -62,22 +79,58 @@ function Home() {
                                 you need for your future career.
                             </p>
 
-                            <form onSubmit={handleSearch}
-                                className="d-flex gap-2 flex-wrap">
+                            <form onSubmit={handleSearch}>
+                                <div className="d-flex gap-2 flex-wrap">
+                                    <input
+                                        type="text"
+                                        className="form-control form-control-lg"
+                                        placeholder="Search your favourite course..."
+                                        value={search}
+                                        onChange={(e) => setSearch(e.target.value)}
+                                        style={{ maxWidth: "450px" }}
+                                    />
 
-                                <input
-                                    type="text"
-                                    className="form-control form-control-lg"
-                                    placeholder="Search your favourite course..."
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    style={{ maxWidth: "450px" }}
-                                />
+                                    <button
+                                        className="btn btn-warning btn-lg fw-semibold"
+                                        type="submit"
+                                    >
+                                        Search Courses
+                                    </button>
+                                </div>
 
-                                <button className="btn btn-warning btn-lg fw-semibold"
-                                    type="submit">
-                                    Search Courses
-                                </button>
+                                <div className="row g-3 mt-2">
+                                    <div className="col-md-4">
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            className="form-control"
+                                            placeholder="Maximum Price (₹)"
+                                            value={maxPrice}
+                                            onChange={(e) => setMaxPrice(e.target.value)}
+                                        />
+                                    </div>
+
+                                    <div className="col-md-4">
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            className="form-control"
+                                            placeholder="Maximum Duration (Hours)"
+                                            value={maxDuration}
+                                            onChange={(e) => setMaxDuration(e.target.value)}
+                                        />
+                                    </div>
+
+                                    <div className="col-md-4">
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-light w-100"
+                                            onClick={handleReset}
+                                        >
+                                            Reset Filters
+                                        </button>
+                                    </div>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -152,7 +205,8 @@ function Home() {
 
                                     <Link
                                         to={`/courses/${course.id}`}
-                                        className="btn btn-primary w-100 mt-3">
+                                        className="btn btn-primary w-100 mt-3"
+                                    >
                                         View Course Details
                                     </Link>
                                 </div>

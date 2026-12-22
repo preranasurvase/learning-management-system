@@ -26,3 +26,6 @@ lms-frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Demo videos
+*.mp4
