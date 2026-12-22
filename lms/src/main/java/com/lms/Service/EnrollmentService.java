@@ -62,4 +62,14 @@ public class EnrollmentService {
 
         return enrollmentRepository.findByStudent_Id(studentId);
     }
+
+    public void unenrollStudent(Long studentId, Long courseId) {
+
+        Enrollment enrollment = enrollmentRepository
+                .findByStudent_IdAndCourse_Id(studentId, courseId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Enrollment not found for this student and course"));
+
+        enrollmentRepository.delete(enrollment);
+    }
 }

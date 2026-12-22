@@ -4,6 +4,7 @@ package com.lms.Controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -30,5 +31,15 @@ public class EnrollmentController {
     public List<Enrollment> getStudentEnrollments(
             @PathVariable Long studentId) {
         return enrollmentService.getStudentEnrollments(studentId);
+    }
+
+    @DeleteMapping("/students/{studentId}/enrollments/{courseId}")
+    public ResponseEntity<String> unenrollStudent(
+            @PathVariable Long studentId,
+            @PathVariable Long courseId) {
+
+        enrollmentService.unenrollStudent(studentId, courseId);
+
+        return ResponseEntity.ok("Successfully unenrolled from course");
     }
 }

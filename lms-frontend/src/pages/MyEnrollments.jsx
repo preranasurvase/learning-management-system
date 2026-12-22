@@ -1,7 +1,6 @@
 
-
 import { useState } from "react";
-import { getMyEnrollments } from "../services/api";
+import { getMyEnrollments, unenrollStudent } from "../services/api";
 import { Link } from "react-router-dom";
 
 function MyEnrollments() {
@@ -9,13 +8,16 @@ function MyEnrollments() {
     const [enrollments, setEnrollments] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
     const [searched, setSearched] = useState(false);
+    const [unenrollingId, setUnenrollingId] = useState(null);
 
     const handleSearch = async (event) => {
         event.preventDefault();
 
         setLoading(true);
         setError("");
+        setSuccess("");
         setEnrollments([]);
         setSearched(true);
 
@@ -29,6 +31,37 @@ function MyEnrollments() {
             );
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleUnenroll = async (courseId) => {
+        const confirmed = window.confirm(
+            "Are you sure you want to unenroll from this course?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            setUnenrollingId(courseId);
+            setError("");
+            setSuccess("");
+
+            await unenrollStudent(Number(studentId), courseId);
+
+            setEnrollments((previous) =>
+                previous.filter(
+                    (enrollment) => enrollment.course.id !== courseId
+                )
+            );
+
+            setSuccess("Successfully unenrolled from the course.");
+        } catch (err) {
+            setError(
+                err.response?.data?.error ||
+                "Unable to unenroll. Please try again."
+            );
+        } finally {
+            setUnenrollingId(null);
         }
     };
 
@@ -76,6 +109,12 @@ function MyEnrollments() {
                         </form>
                     </div>
                 </div>
+
+                {success && (
+                    <div className="alert alert-success">
+                        {success}
+                    </div>
+                )}
 
                 {loading && (
                     <div className="text-center py-4">
@@ -142,6 +181,16 @@ function MyEnrollments() {
                                             >
                                                 View Course
                                             </Link>
+
+                                            <button
+                                                className="btn btn-danger w-100 mt-2"
+                                                disabled={unenrollingId === enrollment.course.id}
+                                                onClick={() => handleUnenroll(enrollment.course.id)}
+                                            >
+                                                {unenrollingId === enrollment.course.id
+                                                    ? "Unenrolling..."
+                                                    : "Unenroll"}
+                                            </button>
 
                                         </div>
                                     </div>

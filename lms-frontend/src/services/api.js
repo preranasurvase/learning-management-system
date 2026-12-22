@@ -34,3 +34,5 @@ export const getMyEnrollments = (studentId) =>
     api.get(`/students/${studentId}/enrollments`);
 
 export default api;
+export const unenrollStudent = (studentId, courseId) =>
+    api.delete(`/students/${studentId}/enrollments/${courseId}`);
