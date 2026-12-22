@@ -105,9 +105,12 @@ STUDENT {
 ## Project Structure
 
 LMS/
+
 │
 ├── lms/
+
 │   ├── src/main/java/
+
 │   │   └── com/lms/
 │   │       ├── controller/
 │   │       ├── service/
@@ -116,19 +119,25 @@ LMS/
 │   │       ├── dto/
 │   │       └── exception/
 │   │
+
 │   ├── src/main/resources/
 │   ├── application-example.properties
 │   └── pom.xml
 │
+
 ├── lms-frontend/
+
 │   ├── src/
+
 │   │   ├── components/
 │   │   ├── pages/
 │   │   ├── services/
 │   │   └── assets/
+
 │   ├── package.json
 │   └── vite.config.js
 │
+
 └── README.md
 
 ## Setup Instructions
